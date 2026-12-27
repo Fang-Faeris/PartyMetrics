@@ -1,60 +1,75 @@
-# PartyMetrics roadmap
+# PartyMetrics Product Roadmap
 
-PartyMetrics lets a GM build a character sheet without writing code, use it for several characters, and choose what appears on a party dashboard.
+PartyMetrics enables a Game Master to configure a system-agnostic character
+sheet, define how its values interact, and use it to create and manage
+characters. Game-specific fields, choices, and rules are configured by the GM;
+they are not built into PartyMetrics.
 
-## 1. Character sheet builder
+## Initial product milestones
 
-- [ ] Create, name, save, and reopen a template.
-- [ ] Add, rename, reorder, and remove sections and fields.
-- [ ] Configure text, number, choice, checkbox, and resource fields with current and maximum values.
-- [ ] Add simple lists with GM-defined columns.
-- [ ] Preview the player form with required fields, defaults, and validation.
+| Milestone | Outcome | Status |
+|---|---|---|
+| 1. Character Sheet Builder | Configure, save locally, and preview templates | In progress |
+| 2. Calculation Engine | Evaluate formulas and update dependent values | Planned |
+| 3. Template Portability | Export and import reusable templates | Planned |
+| 4. Character Creation and Management | Create, import, edit, and save characters | Planned |
+| 5. Character and Party Dashboards | Review individual characters and parties | Planned |
+| 6. Game Master Dashboard | Access parties and characters from one overview | Planned |
 
-**Ready when** a GM can build two different sheets from blank templates and reopen both with their layouts intact.
+### 1. Character Sheet Builder
 
-## 2. Calculated fields
+GMs can create and edit templates with ordered sections and configurable text,
+number, choice, checkbox, resource, calculated, and list components. Lists have
+GM-defined columns. GMs configure formulas without writing code. The preview
+shows placeholders for calculated results until Milestone 2.
 
-- [ ] Let the GM select fields by label and combine them using arithmetic, comparisons, rounding, minimums, maximums, and simple conditions.
-- [ ] Update read-only results and resource maximums when inputs change.
-- [ ] Explain invalid references, circular dependencies, and calculation errors.
+**Complete when:** a GM can move fields between sections, save locally, reopen
+and preview the sheet with all settings and formula references intact.
 
-**Ready when** renaming a field preserves its formulas and changing an input updates dependent results.
+### 2. Calculation Engine
 
-## 3. Character creation and storage
+PartyMetrics evaluates saved formulas using inputs, choices, and other calculated
+fields. Players supply inputs; the GM controls the rules.
 
-- [ ] Generate the character form from a saved template.
-- [ ] Validate inputs, recalculate derived values, and save each character separately.
-- [ ] List, reopen, and edit characters after restarting the application.
+**Complete when:** the preview shows calculated starting values, updates dependent
+results as inputs change, and explains invalid calculations and circular references.
 
-**Ready when** five characters share one template and editing one leaves the others unchanged.
+### 3. Template Portability
 
-## 4. Character management
+GMs can transfer templates between installations using validated JSON files
+containing the sheet structure and rules. Character data is excluded.
 
-- [ ] Adjust resources and quantities during play.
-- [ ] Add, edit, and remove list entries for items, abilities, or other records.
-- [ ] Warn before incompatible template changes and preserve existing character data.
+**Complete when:** a GM can export a configured template, import it, and use
+the independent copy without rebuilding its fields and rules.
 
-**Ready when** changes made during a session survive a reload and a field rename retains its values.
+### 4. Character Creation and Management
 
-## 5. Party dashboard
+Players can enter character information through a generated form or import it,
+then edit and save each character independently.
 
-- [ ] Group characters that share a template into a party.
-- [ ] Let the GM choose visible fields and display resource totals alongside current values.
-- [ ] Open a character from the dashboard and reflect saved changes on return.
+**Complete when:** manually created and imported characters sharing a template
+retain separate values and correct calculations after reopening.
 
-**Ready when** a GM can compare the party on one screen without opening individual sheets.
+### 5. Character and Party Dashboards
 
-## 6. Analytics and exports
+Provide a basic individual character view and a party overview. GMs can create
+parties associated with a template and add characters. Configured text and list
+fields can represent information such as notes, equipment, and ammunition.
 
-- [ ] Summarize selected numeric fields and distinguish missing values from zero.
-- [ ] Compare characters in a chart and export selected fields to CSV.
+**Complete when:** a GM can review a party and open an individual character
+without losing the distinction between each character's data.
 
-## 7. First release
+### 6. Game Master Dashboard
 
-- [ ] Verify the full workflow using two distinct templates and sample characters.
-- [ ] Document installation, startup, testing, and a sample workflow.
-- [ ] Verify setup from a clean checkout and publish screenshots with sample data.
+Provide a central overview of parties and characters for the GM.
 
-## Future possibilities
+**Complete when:** a GM can open a party and an individual character from the
+overview and review their configured information.
 
-Portable templates, spreadsheet imports, player accounts, shared notes, and campaign history.
+## Post-MVP goals
+
+- Analytics and data visualization.
+- Dice rolling and more advanced calculation behavior.
+- More extensive player-created dashboard sections and customization.
+- Authentication, multiplayer features, and full campaign management.
+- Advanced spreadsheet and character-import workflows.
